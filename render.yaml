@@ -8,7 +8,10 @@ services:
       pip install -r requirements.txt
       python manage.py collectstatic --noinput
       python scripts/download_model.py
-    startCommand: gunicorn fake_news.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --access-logfile - --error-logfile -
+    # Migrations must run before the app starts (idempotent, safe to repeat).
+    # 1 worker: free instance is 512 MB and the BERT model alone is ~437 MB;
+    # 2 workers OOM. Scale the instance before adding workers.
+    startCommand: python manage.py migrate --noinput && gunicorn fake_news.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120 --access-logfile - --error-logfile -
     healthCheckPath: /health/
     envVars:
       - key: PYTHON_VERSION
