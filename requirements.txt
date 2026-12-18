@@ -1,19 +1,39 @@
-Django>=5.2,<6
-django-allauth>=65.0
-django-axes>=8.0
-djangorestframework>=3.17
-PyMySQL>=1.1
-pandas>=2.3
-numpy>=1.26
-scikit-learn>=1.7
-torch>=2.0
-transformers>=5.0
-requests>=2.30
-beautifulsoup4>=4.14
-lxml_html_clean>=0.4
-newspaper3k>=0.2
-Pillow>=10.0
-PyPDF2>=3.0
-pytesseract>=0.3
-python-dotenv>=1.0
-groq>=1.0
+# Core Django
+Django==5.2.13
+django-allauth==65.16.1
+django-axes==8.3.1
+djangorestframework==3.17.1
+
+# Database
+PyMySQL==1.2.0
+psycopg2-binary==2.9.9
+dj-database-url==2.3.0
+
+# Data & ML
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+torch==2.11.0
+transformers==5.7.0
+huggingface-hub==1.31.0
+
+# HTTP & Parsing
+requests==2.32.3
+beautifulsoup4==4.14.3
+lxml_html_clean==0.4.0
+newspaper3k==0.2.8
+
+# Image & Document Processing
+Pillow==12.2.0
+PyPDF2==3.0.1
+pytesseract==0.3.13
+
+# Environment & Config
+python-dotenv==1.1.0
+
+# AI Services
+groq==1.6.0
+
+# Production Server & Static Files
+gunicorn==23.0.0
+whitenoise==6.9.0

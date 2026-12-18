@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: veritruth
+    runtime: python
+    pythonVersion: "3.10.11"
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r requirements.txt
+      python manage.py collectstatic --noinput
+      python scripts/download_model.py
+    startCommand: gunicorn fake_news.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --access-logfile - --error-logfile -
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10.11"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*.onrender.com"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: BERT_MODEL_ID
+        value: "mani47/veritruth-bert-fake-news"
+      - key: HF_TOKEN
+        sync: false
+      - key: CSRF_COOKIE_SECURE
+        value: "True"
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+      - key: DOMAIN
+        value: "https://veritruth.onrender.com"
+
+  - type: pserv
+    name: veritruth-db
+    runtime: postgres
+    plan: free
+    ipAllowList: []

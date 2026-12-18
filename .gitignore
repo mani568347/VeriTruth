@@ -39,6 +39,9 @@ _*.html
 tmp/
 temp/
 
+# ---- Static files collected for production (build artifact) ----
+staticfiles/
+
 # ---- Trained model weights (too large for GitHub — see README "BERT Model Setup") ----
 # The app expects ml/bert_fake_news/best_checkpoint/ to contain:
 #   config.json, model.safetensors, tokenizer.json, tokenizer_config.json
