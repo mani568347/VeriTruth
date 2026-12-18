@@ -12,6 +12,10 @@ services:
     # 2 workers OOM. Scale the instance before adding workers.
     startCommand: python manage.py migrate --noinput && gunicorn fake_news.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 120 --access-logfile - --error-logfile -
     healthCheckPath: /health/
+    # Bind the Postgres database; Render injects DATABASE_URL (and DB_*) so
+    # Django settings.py picks it up via dj_database_url.
+    databases:
+      - name: veritruth-db
     envVars:
       - key: PYTHON_VERSION
         value: "3.10.11"
@@ -40,8 +44,10 @@ services:
       - key: DOMAIN
         value: "https://veritruth.onrender.com"
 
-  - type: pserv
-    name: veritruth-db
-    runtime: postgres
+# PostgreSQL database (top-level `databases:` section — Render's supported
+# Blueprint syntax; NOT a services[] entry).
+databases:
+  - name: veritruth-db
+    databaseName: veritruth_db
+    user: veritruth
     plan: free
-    ipAllowList: []
