@@ -15,13 +15,11 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.10.11"
-      # Bind the Postgres database (schema: envVarFromDatabase). This is how
-      # Render's Blueprint injects DATABASE_URL; settings.py reads it via
+      # Supplied manually in the Render dashboard (Neon Postgres connection
+      # string — never committed to the repo). settings.py reads it via
       # dj_database_url.
       - key: DATABASE_URL
-        fromDatabase:
-          name: veritruth-db
-          property: connectionString
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: DEBUG
@@ -46,11 +44,3 @@ services:
         value: "True"
       - key: DOMAIN
         value: "https://veritruth.onrender.com"
-
-# PostgreSQL database (top-level `databases:` section — Render's supported
-# Blueprint syntax; NOT a services[] entry).
-databases:
-  - name: veritruth-db
-    databaseName: veritruth_db
-    user: veritruth
-    plan: free
